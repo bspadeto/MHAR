@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F5",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 16. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, OrderService. Pods ativos: spring-modular-monolith pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: NORMAL, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: ELEVATED, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F5",
+    "minute": "20260307_1946",
+    "anomaly_detected": true,
+    "anomaly_type": "f5",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:40.830598+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 1145,
+    "unknown_count": 16,
+    "unknown_samples": [
+      "[119.808s][error][jvmti] Posting Resource Exhausted event: Java heap space",
+      "[121.416s][error][jvmti] Posting Resource Exhausted event: Java heap space",
+      "[122.596s][error][jvmti] Posting Resource Exhausted event: Java heap space",
+      "[123.525s][error][jvmti] Posting Resource Exhausted event: Java heap space",
+      "[125.402s][error][jvmti] Posting Resource Exhausted event: Java heap space"
+    ],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 454,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 225,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 150,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 150,
+      "<*> INFO <NUM> --- <*> [ ] c.s.b.orders.domain.OrderService : Created Order with orderNumber=<UUID>": 75
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-7df4f8d958-g4dbd": 1129,
+      "spring-modular-monolith-69b9647cf9-nrjjv": 16
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 86.2031,
+    "cpu_usage": 0.3566,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 3067.2027,
+    "latencia_pura_ms": 180.0755,
+    "memoria_usage_mb": 390.059,
+    "memoria_working_set_mb": 389.4027
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {}
+}

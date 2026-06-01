@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F9",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 1208. Top log patterns: UNKNOWN_TEMPLATE, INFO NUM, PodinfoClient, INFO NUM task NUM, InventoryService. Pods ativos: spring-modular-monolith pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: NORMAL, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: ELEVATED, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F9",
+    "minute": "20260310_2220",
+    "anomaly_detected": true,
+    "anomaly_type": "f9",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T02:00:08.087432+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 3618,
+    "unknown_count": 1208,
+    "unknown_samples": [
+      "2026-03-10T22:20:00.389Z ERROR 1 --- [at-handler-7586] [                                                 ] podinfo.PodinfoClient                    : PODINFO_CLIENT | status=ERROR | call=randomDelay | uri=/api/info | duration_ms=2 | error=JSON decoding error: Cannot construct instance of `podinfo.PodinfoResponse`, problem: Missing required field 'build' in Podinfo response - API Version Incompatibility (F9)",
+      "2026-03-10T22:20:00.389Z  WARN 1 --- [at-handler-7586] [                                                 ] c.s.b.orders.web.OrderRestController     : Anomalia controlada em Orders: Podinfo indisponível, seguindo fluxo normal. Erro: JSON decoding error: Cannot construct instance of `podinfo.PodinfoResponse`, problem: Missing required field 'build' in Podinfo response - API Version Incompatibility (F9)",
+      "2026-03-10T22:20:00.390Z ERROR 1 --- [at-handler-7594] [                                                 ] podinfo.PodinfoClient                    : PODINFO_CLIENT | status=ERROR | call=randomDelay | uri=/api/info | duration_ms=1 | error=JSON decoding error: Cannot construct instance of `podinfo.PodinfoResponse`, problem: Missing required field 'build' in Podinfo response - API Version Incompatibility (F9)",
+      "2026-03-10T22:20:00.390Z  WARN 1 --- [at-handler-7594] [                                                 ] c.s.b.catalog.web.ProductRestController  : Anomalia controlada: Falha ao contatar Podinfo, mas seguindo com a listagem. Erro: JSON decoding error: Cannot construct instance of `podinfo.PodinfoResponse`, problem: Missing required field 'build' in Podinfo response - API Version Incompatibility (F9)",
+      "2026-03-10T22:20:00.483Z ERROR 1 --- [at-handler-7598] [                                                 ] podinfo.PodinfoClient                    : PODINFO_CLIENT | status=ERROR | call=randomDelay | uri=/api/info | duration_ms=4 | error=JSON decoding error: Cannot construct instance of `podinfo.PodinfoResponse`, problem: Missing required field 'build' in Podinfo response - API Version Incompatibility (F9)"
+    ],
+    "top_templates": {
+      "UNKNOWN_TEMPLATE": 1208,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 606,
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 603,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 400,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 400
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-644b9bf6d5-97fjs": 3618
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 100.0,
+    "cpu_usage": 0.4995,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 8965.8989,
+    "latencia_pura_ms": 138.1606,
+    "memoria_usage_mb": 721.4566,
+    "memoria_working_set_mb": 694.1285
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "092bc4f0",
+      "dt_commit_version": "2026-03-10 16:18:25 -0400"
+    }
+  }
+}

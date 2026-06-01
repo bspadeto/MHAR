@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F8",
+  "text_for_embedding": "Logs volume: MEDIUM. Logs desconhecidos: 14. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, OrderService. Pods ativos: spring-modular-monolith pod, rabbitmq pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: ELEVATED, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F8",
+    "minute": "20260311_0103",
+    "anomaly_detected": true,
+    "anomaly_type": "f8",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T02:00:01.006081+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 446,
+    "unknown_count": 14,
+    "unknown_samples": [
+      "2026-03-11T01:03:27.979Z ERROR 1 --- [cat-handler-399] [                                                 ] podinfo.PodinfoClient                    : PODINFO_CLIENT | status=ERROR | call=getInfo | uri=/api/info | duration_ms=3702 | error=java.util.concurrent.TimeoutException: Did not observe any item or terminal signal within 3000ms in 'flatMap' (and no fallback has been configured)",
+      "2026-03-11T01:03:27.980Z  WARN 1 --- [cat-handler-399] [                                                 ] c.s.b.users.web.UserRestController       : Anomalia controlada em Users: Falha ao contatar Podinfo. Erro: java.util.concurrent.TimeoutException: Did not observe any item or terminal signal within 3000ms in 'flatMap' (and no fallback has been configured)",
+      "2026-03-11T01:03:27.980Z ERROR 1 --- [cat-handler-401] [                                                 ] podinfo.PodinfoClient                    : PODINFO_CLIENT | status=ERROR | call=getInfo | uri=/api/info | duration_ms=3300 | error=java.util.concurrent.TimeoutException: Did not observe any item or terminal signal within 3000ms in 'flatMap' (and no fallback has been configured)",
+      "2026-03-11T01:03:27.980Z  WARN 1 --- [cat-handler-401] [                                                 ] c.s.b.users.web.UserRestController       : Anomalia controlada em Users: Falha ao contatar Podinfo. Erro: java.util.concurrent.TimeoutException: Did not observe any item or terminal signal within 3000ms in 'flatMap' (and no fallback has been configured)",
+      "2026-03-11T01:03:29.709Z  WARN 1 --- [cat-handler-399] [                                                 ] i.m.p.PrometheusMeterRegistry            : The meter (MeterId{name='jdbc.connection', tags=[tag(error=none),tag(jdbc.datasource.driver=org.postgresql.Driver),tag(jdbc.datasource.name=postgres),tag(jdbc.datasource.pool=HikariPool-1),tag(module.key=users)]}) registration has failed: Prometheus requires that all meters with the same name have the same set of tag keys. There is already an existing meter named 'jdbc_connection_seconds' containing tag keys [error, jdbc_datasource_driver, jdbc_datasource_name, jdbc_datasource_pool]. The meter you are attempting to register has keys [error, jdbc_datasource_driver, jdbc_datasource_name, jdbc_datasource_pool, module_key]. Note that subsequent logs will be logged at debug level."
+    ],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 167,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 87,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 56,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 56,
+      "<*> INFO <NUM> --- <*> [ ] c.s.b.orders.domain.OrderService : Created Order with orderNumber=<UUID>": 28
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-7df4f8d958-598nh": 436,
+      "rabbitmq-668d557796-6fgsj": 10
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 34.9077,
+    "cpu_usage": 0.1333,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 932.3882,
+    "latencia_pura_ms": 127.9252,
+    "memoria_usage_mb": 352.7453,
+    "memoria_working_set_mb": 305.233
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "2a863d54",
+      "dt_commit_version": "2026-02-21 21:21:23 -0400"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F4",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 6769. Top log patterns: UNKNOWN_TEMPLATE, PodinfoClient, INFO NUM, InventoryService, INFO NUM task NUM. Pods ativos: spring-modular-monolith pod, postgres pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: NORMAL, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F4",
+    "minute": "20260307_0123",
+    "anomaly_detected": true,
+    "anomaly_type": "f4",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:35.095985+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 7725,
+    "unknown_count": 6769,
+    "unknown_samples": [
+      "at com.sivalabs.bookstore.users.web.UserRestController$$SpringCGLIB$$0.login(<generated>) ~[!/:0.0.1-SNAPSHOT]",
+      "at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]",
+      "at java.base/java.nio.file.Files.newByteChannel(Files.java:399) ~[na:na]",
+      "at java.base/java.nio.file.Files.newInputStream(Files.java:154) ~[na:na]",
+      "at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]"
+    ],
+    "top_templates": {
+      "UNKNOWN_TEMPLATE": 6769,
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 380,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 191,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 128,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 128
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-776dc7fcbb-bg99x": 7724,
+      "postgres-5678b7656c-cflt8": 1
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 9.2948,
+    "cpu_usage": 0.0608,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 51148.2666,
+    "latencia_pura_ms": 25.7801,
+    "memoria_usage_mb": 409.2169,
+    "memoria_working_set_mb": 360.6817
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "75308aed",
+      "dt_commit_version": "2026-03-04 22:13:45 -0400"
+    }
+  }
+}

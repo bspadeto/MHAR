@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F3",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 0. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, OrderService. Pods ativos: spring-modular-monolith pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: NORMAL, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: NORMAL, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F3",
+    "minute": "20260304_0142",
+    "anomaly_detected": true,
+    "anomaly_type": "f3",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:24.035571+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 1775,
+    "unknown_count": 0,
+    "unknown_samples": [],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 710,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 357,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 236,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 236,
+      "<*> INFO <NUM> --- <*> [ ] c.s.b.orders.domain.OrderService : Created Order with orderNumber=<UUID>": 118
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-6f8b8dc86d-f5fhw": 1775
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 33.158,
+    "cpu_usage": 0.2051,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 9375.8055,
+    "latencia_pura_ms": 22.7411,
+    "memoria_usage_mb": 664.2563,
+    "memoria_working_set_mb": 660.8773
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "9de40d71",
+      "dt_commit_version": "2026-03-01 20:40:15 -0400"
+    }
+  }
+}

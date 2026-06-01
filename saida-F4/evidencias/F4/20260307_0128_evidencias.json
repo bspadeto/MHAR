@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F4",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 6803. Top log patterns: UNKNOWN_TEMPLATE, PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService. Pods ativos: spring-modular-monolith pod, postgres pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: NORMAL, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F4",
+    "minute": "20260307_0128",
+    "anomaly_detected": true,
+    "anomaly_type": "f4",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:35.597967+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 7764,
+    "unknown_count": 6803,
+    "unknown_samples": [
+      "2026-03-07T01:28:00.219Z  WARN 1 --- [-handler-205437] [                                                 ] c.s.b.users.web.UserRestController       : Storage path does not exist: /data/uploads_nao_existe/",
+      "at com.sivalabs.bookstore.users.web.UserRestController$$SpringCGLIB$$0.login(<generated>) ~[!/:0.0.1-SNAPSHOT]",
+      "at com.sivalabs.bookstore.users.web.UserRestController.login(UserRestController.java:58) ~[!/:0.0.1-SNAPSHOT]",
+      "at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.48.jar!/:na]",
+      "at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.48.jar!/:na]"
+    ],
+    "top_templates": {
+      "UNKNOWN_TEMPLATE": 6803,
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 384,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 192,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 128,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 128
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-776dc7fcbb-bg99x": 7763,
+      "postgres-5678b7656c-cflt8": 1
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 7.0445,
+    "cpu_usage": 0.0463,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 42807.9742,
+    "latencia_pura_ms": 4.7825,
+    "memoria_usage_mb": 410.0363,
+    "memoria_working_set_mb": 361.1495
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "75308aed",
+      "dt_commit_version": "2026-03-04 22:13:45 -0400"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F3",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 0. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, OrderRestController. Pods ativos: spring-modular-monolith pod, postgres pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: NORMAL, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F3",
+    "minute": "20260304_0134",
+    "anomaly_detected": true,
+    "anomaly_type": "f3",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:23.474578+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 2548,
+    "unknown_count": 0,
+    "unknown_samples": [],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 1017,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 513,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 340,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 340,
+      "<*> INFO <NUM> --- <*> [ ] c.s.b.orders.web.OrderRestController : Fetching order by orderNumber: <UUID> and userId: <NUM>": 171
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-6f8b8dc86d-f5fhw": 2547,
+      "postgres-5bc4b6d46-n7rq2": 1
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 24.7159,
+    "cpu_usage": 0.1265,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 93859.5915,
+    "latencia_pura_ms": 49.2475,
+    "memoria_usage_mb": 389.7455,
+    "memoria_working_set_mb": 357.862
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "9de40d71",
+      "dt_commit_version": "2026-03-01 20:40:15 -0400"
+    }
+  }
+}

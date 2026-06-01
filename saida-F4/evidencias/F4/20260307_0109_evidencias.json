@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F4",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 12674. Top log patterns: UNKNOWN_TEMPLATE, PodinfoClient, INFO NUM, InventoryService, INFO NUM task NUM. Pods ativos: spring-modular-monolith pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: NORMAL, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F4",
+    "minute": "20260307_0109",
+    "anomaly_detected": true,
+    "anomaly_type": "f4",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:33.206298+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 14472,
+    "unknown_count": 12674,
+    "unknown_samples": [
+      "2026-03-07T01:09:00.241Z  WARN 1 --- [-handler-187381] [                                                 ] c.s.b.users.web.UserRestController       : Storage path does not exist: /data/uploads_nao_existe/",
+      "at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[na:na]",
+      "at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[na:na]",
+      "at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:244) ~[na:na]",
+      "at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.48.jar!/:na]"
+    ],
+    "top_templates": {
+      "UNKNOWN_TEMPLATE": 12674,
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 718,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 360,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 240,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 240
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-776dc7fcbb-bg99x": 14472
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 34.1168,
+    "cpu_usage": 0.183,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 69255.6586,
+    "latencia_pura_ms": 46.5984,
+    "memoria_usage_mb": 645.7158,
+    "memoria_working_set_mb": 643.8486
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "75308aed",
+      "dt_commit_version": "2026-03-04 22:13:45 -0400"
+    }
+  }
+}

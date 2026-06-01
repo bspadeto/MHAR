@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F2",
+  "text_for_embedding": "Logs volume: MEDIUM. Logs desconhecidos: 50. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, UNKNOWN_TEMPLATE. Pods ativos: spring-modular-monolith pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: NORMAL, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F2",
+    "minute": "20260228_2220",
+    "anomaly_detected": true,
+    "anomaly_type": "f2",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:18.911054+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 603,
+    "unknown_count": 50,
+    "unknown_samples": [
+      "2026-02-28T22:20:01.878Z  WARN 1 --- [t-handler-51350] [                                                 ] c.s.b.users.web.UserRestController       : F2-JVM. Size:",
+      "2026-02-28T22:20:02.329Z  WARN 1 --- [t-handler-51358] [                                                 ] c.s.b.users.web.UserRestController       : F2-JVM. Size:",
+      "2026-02-28T22:20:03.087Z  WARN 1 --- [t-handler-51366] [                                                 ] c.s.b.users.web.UserRestController       : F2-JVM. Size:",
+      "2026-02-28T22:20:07.611Z  WARN 1 --- [t-handler-51382] [                                                 ] c.s.b.users.web.UserRestController       : F2-JVM. Size:",
+      "2026-02-28T22:20:08.211Z  WARN 1 --- [t-handler-51387] [                                                 ] c.s.b.users.web.UserRestController       : F2-JVM. Size:"
+    ],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 218,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 119,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 72,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 72,
+      "UNKNOWN_TEMPLATE": 50
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-894c55589-2w282": 603
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 32.6168,
+    "cpu_usage": 0.0931,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 4972.8637,
+    "latencia_pura_ms": 22.4083,
+    "memoria_usage_mb": 657.7473,
+    "memoria_working_set_mb": 656.548
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "32c546c4",
+      "dt_commit_version": "2026-02-28 16:31:08 -0400"
+    }
+  }
+}

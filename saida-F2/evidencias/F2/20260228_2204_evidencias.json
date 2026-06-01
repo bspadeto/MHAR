@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F2",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 96. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, UNKNOWN_TEMPLATE. Pods ativos: postgres pod, spring-modular-monolith pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: ELEVATED, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F2",
+    "minute": "20260228_2204",
+    "anomaly_detected": true,
+    "anomaly_type": "f2",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:17.984010+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 1403,
+    "unknown_count": 96,
+    "unknown_samples": [
+      "2026-02-28T22:04:00.245Z  WARN 1 --- [t-handler-39068] [                                                 ] c.s.b.users.web.UserRestController       : F2-JVM. Size:",
+      "[3950.599s][error][jvmti] Posting Resource Exhausted event: Java heap space",
+      "2026-02-28T22:04:00.309Z ERROR 1 --- [t-handler-39070] [                                                 ] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Handler dispatch failed: java.lang.OutOfMemoryError: Java heap space] with root cause",
+      "java.lang.OutOfMemoryError: Java heap space",
+      "2026-02-28T22:04:00.915Z  WARN 1 --- [t-handler-39071] [                                                 ] c.s.b.users.web.UserRestController       : F2-JVM. Size:"
+    ],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 517,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 279,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 170,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 170,
+      "UNKNOWN_TEMPLATE": 96
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-894c55589-2w282": 1402,
+      "postgres-dcdfdf8bb-q2rnn": 1
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 33.1706,
+    "cpu_usage": 0.1534,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 37571.602,
+    "latencia_pura_ms": 172.101,
+    "memoria_usage_mb": 387.8539,
+    "memoria_working_set_mb": 352.868
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "32c546c4",
+      "dt_commit_version": "2026-02-28 16:31:08 -0400"
+    }
+  }
+}

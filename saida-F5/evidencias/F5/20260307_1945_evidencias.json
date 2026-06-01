@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F5",
+  "text_for_embedding": "Logs volume: MEDIUM. Logs desconhecidos: 292. Top log patterns: UNKNOWN_TEMPLATE, PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService. Pods ativos: rabbitmq pod, spring-modular-monolith pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: ELEVATED, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F5",
+    "minute": "20260307_1945",
+    "anomaly_detected": true,
+    "anomaly_type": "f5",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:40.762605+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 615,
+    "unknown_count": 292,
+    "unknown_samples": [
+      "'  |____| .__|_| |_|_| |_\\__, | / / / /",
+      ".   ____          _            __ _ _",
+      "/\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\",
+      "=========|_|==============|___/=/_/_/_/",
+      "\\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )"
+    ],
+    "top_templates": {
+      "UNKNOWN_TEMPLATE": 292,
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 122,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 70,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 40,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 40
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-7df4f8d958-g4dbd": 593,
+      "spring-modular-monolith-69b9647cf9-nrjjv": 12,
+      "rabbitmq-668d557796-x4ht9": 10
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 36.6498,
+    "cpu_usage": 0.1286,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 1533.5693,
+    "latencia_pura_ms": 77.6304,
+    "memoria_usage_mb": 251.6195,
+    "memoria_working_set_mb": 251.1332
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {}
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F5",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 0. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, OrderService. Pods ativos: spring-modular-monolith pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: NORMAL, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: ELEVATED, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F5",
+    "minute": "20260307_2028",
+    "anomaly_detected": true,
+    "anomaly_type": "f5",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:44.107482+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 2323,
+    "unknown_count": 0,
+    "unknown_samples": [],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 931,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 468,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 308,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 308,
+      "<*> INFO <NUM> --- <*> [ ] c.s.b.orders.domain.OrderService : Created Order with orderNumber=<UUID>": 154
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-7df4f8d958-g4dbd": 2323
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 53.8601,
+    "cpu_usage": 0.2487,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 11688.392,
+    "latencia_pura_ms": 62.9191,
+    "memoria_usage_mb": 622.3797,
+    "memoria_working_set_mb": 621.1727
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {}
+}

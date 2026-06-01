@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F4",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 12776. Top log patterns: UNKNOWN_TEMPLATE, PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService. Pods ativos: spring-modular-monolith pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: ELEVATED, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F4",
+    "minute": "20260307_0052",
+    "anomaly_detected": true,
+    "anomaly_type": "f4",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:30.215407+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 14593,
+    "unknown_count": 12776,
+    "unknown_samples": [
+      "2026-03-07T00:52:00.304Z  WARN 1 --- [-handler-160653] [                                                 ] c.s.b.users.web.UserRestController       : Storage path does not exist: /data/uploads_nao_existe/",
+      "at com.sivalabs.bookstore.users.web.UserRestController$$SpringCGLIB$$0.login(<generated>) ~[!/:0.0.1-SNAPSHOT]",
+      "at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]",
+      "at java.base/java.nio.file.Files.newByteChannel(Files.java:399) ~[na:na]",
+      "at java.base/java.nio.file.Files.newInputStream(Files.java:154) ~[na:na]"
+    ],
+    "top_templates": {
+      "UNKNOWN_TEMPLATE": 12776,
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 728,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 363,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 242,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 242
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-776dc7fcbb-bg99x": 14593
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 36.2128,
+    "cpu_usage": 0.1991,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 85459.6609,
+    "latencia_pura_ms": 75.2091,
+    "memoria_usage_mb": 644.1285,
+    "memoria_working_set_mb": 642.2652
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "75308aed",
+      "dt_commit_version": "2026-03-04 22:13:45 -0400"
+    }
+  }
+}

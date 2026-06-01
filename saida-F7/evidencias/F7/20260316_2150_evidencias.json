@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F7",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 3. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, OrderService. Pods ativos: postgres pod, spring-modular-monolith pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: CRITICAL, fs_writes_bytes: CRITICAL, latencia_pura_ms: NORMAL, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F7",
+    "minute": "20260316_2150",
+    "anomaly_detected": true,
+    "anomaly_type": "f7",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:54.685816+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 1290,
+    "unknown_count": 3,
+    "unknown_samples": [
+      "2026-03-16 21:50:55.877 UTC [131] STATEMENT:  select * from user.users",
+      ";",
+      "2026-03-16 21:50:55.877 UTC [131] ERROR:  syntax error at or near \".\" at character 19"
+    ],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 512,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 258,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 172,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 172,
+      "<*> INFO <NUM> --- <*> [ ] c.s.b.orders.domain.OrderService : Created Order with orderNumber=<UUID>": 86
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-699dd6c8f8-4t596": 1286,
+      "postgres-56f4dbcb66-qtkxq": 4
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 20.709,
+    "cpu_usage": 0.1187,
+    "fs_reads_bytes": 14.9184,
+    "fs_writes_bytes": 33536.7342,
+    "latencia_pura_ms": 21.0787,
+    "memoria_usage_mb": 381.5437,
+    "memoria_working_set_mb": 355.649
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "38e8a610",
+      "dt_commit_version": "2026-03-08 14:30:30 -0400"
+    }
+  }
+}

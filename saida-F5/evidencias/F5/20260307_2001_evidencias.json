@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F5",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 58. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, OrderService. Pods ativos: spring-modular-monolith pod. K8s event: Error | K8s event: BackOff. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: NORMAL, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: ELEVATED, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F5",
+    "minute": "20260307_2001",
+    "anomaly_detected": true,
+    "anomaly_type": "f5",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:41.953600+00:00"
+  },
+  "k8s_infrastructure_events": [
+    {
+      "ts": "2026-03-07T19:53:46.039059Z",
+      "kind": "PodStatus",
+      "reason": "Error",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Phase: Running | Reason: Error | Exit: 1 | Restarts: 4"
+    },
+    {
+      "ts": "2026-03-07T19:53:46.039059Z",
+      "kind": "Pod",
+      "reason": "BackOff",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Back-off restarting failed container spring-modular-monolith in pod spring-modular-monolith-69b9647cf9-nrjjv_dinfra(96579660-5f18-4ed2-8a9f-9c3184f63796)"
+    },
+    {
+      "ts": "2026-03-07T19:58:42.043390Z",
+      "kind": "PodStatus",
+      "reason": "Error",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Phase: Running | Reason: Error | Exit: 1 | Restarts: 5"
+    },
+    {
+      "ts": "2026-03-07T19:58:42.043390Z",
+      "kind": "Pod",
+      "reason": "BackOff",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Back-off restarting failed container spring-modular-monolith in pod spring-modular-monolith-69b9647cf9-nrjjv_dinfra(96579660-5f18-4ed2-8a9f-9c3184f63796)"
+    }
+  ],
+  "log_details": {
+    "total_count": 2318,
+    "unknown_count": 58,
+    "unknown_samples": [
+      "[117.640s][error][jvmti] Posting Resource Exhausted event: Java heap space",
+      "[118.849s][error][jvmti] Posting Resource Exhausted event: Java heap space",
+      "[120.752s][error][jvmti] Posting Resource Exhausted event: Java heap space",
+      "[121.945s][error][jvmti] Posting Resource Exhausted event: Java heap space",
+      "[123.171s][error][jvmti] Posting Resource Exhausted event: Java heap space"
+    ],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 908,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 453,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 300,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 299,
+      "<*> INFO <NUM> --- <*> [ ] c.s.b.orders.domain.OrderService : Created Order with orderNumber=<UUID>": 150
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-7df4f8d958-g4dbd": 2260,
+      "spring-modular-monolith-69b9647cf9-nrjjv": 58
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 76.6379,
+    "cpu_usage": 0.3793,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 6052.9557,
+    "latencia_pura_ms": 63.4538,
+    "memoria_usage_mb": 428.1404,
+    "memoria_working_set_mb": 427.4826
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {}
+}

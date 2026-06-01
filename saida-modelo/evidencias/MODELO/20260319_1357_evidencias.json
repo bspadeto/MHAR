@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "MODELO",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 0. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, OrderService. Pods ativos: postgres pod, spring-modular-monolith pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: NORMAL, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "MODELO",
+    "minute": "20260319_1357",
+    "anomaly_detected": false,
+    "anomaly_type": "modelo",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:58:34.493084+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 2500,
+    "unknown_count": 0,
+    "unknown_samples": [],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 1003,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 500,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 332,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 332,
+      "<*> INFO <NUM> --- <*> [ ] c.s.b.orders.domain.OrderService : Created Order with orderNumber=<UUID>": 166
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-7df4f8d958-qs8ff": 2499,
+      "postgres-d7889d895-c4vzd": 1
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 13.8015,
+    "cpu_usage": 0.0679,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 97907.9008,
+    "latencia_pura_ms": 39.7729,
+    "memoria_usage_mb": 543.1146,
+    "memoria_working_set_mb": 415.1119
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "2a863d54",
+      "dt_commit_version": "2026-02-21 21:21:23 -0400"
+    }
+  }
+}

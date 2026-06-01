@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F9",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 1738. Top log patterns: UNKNOWN_TEMPLATE, INFO NUM, PodinfoClient, INFO NUM task NUM, InventoryService. Pods ativos: spring-modular-monolith pod, postgres pod. K8s event: AddedInterface | K8s event: Scheduled | K8s event: Killing | K8s event: Pulled | K8s event: Created | K8s event: Started. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: ELEVATED, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F9",
+    "minute": "20260310_2253",
+    "anomaly_detected": true,
+    "anomaly_type": "f9",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T02:00:11.277258+00:00"
+  },
+  "k8s_infrastructure_events": [
+    {
+      "ts": "2026-03-10T22:45:46.492288Z",
+      "kind": "Pod",
+      "reason": "AddedInterface",
+      "res": "postgres-674fb47fb7-zn6tr",
+      "msg": "Add eth0 [10.251.2.8/23] from ovn-kubernetes"
+    },
+    {
+      "ts": "2026-03-10T22:45:47.109290Z",
+      "kind": "Pod",
+      "reason": "Scheduled",
+      "res": "postgres-674fb47fb7-zn6tr",
+      "msg": "Successfully assigned dinfra/postgres-674fb47fb7-zn6tr to ocp-prd1-85g57-worker-apps-kz9nt"
+    },
+    {
+      "ts": "2026-03-10T22:45:47.353460Z",
+      "kind": "Pod",
+      "reason": "Killing",
+      "res": "postgres-674fb47fb7-7rpvj",
+      "msg": "Stopping container postgres"
+    },
+    {
+      "ts": "2026-03-10T22:45:47.370459Z",
+      "kind": "Pod",
+      "reason": "AddedInterface",
+      "res": "spring-modular-monolith-6bc44bdf6-4mhnq",
+      "msg": "Add eth0 [10.250.10.20/23] from ovn-kubernetes"
+    },
+    {
+      "ts": "2026-03-10T22:45:47.588512Z",
+      "kind": "Pod",
+      "reason": "Pulled",
+      "res": "spring-modular-monolith-6bc44bdf6-4mhnq",
+      "msg": "Container image \"registry.tjro.jus.br/docker-hub/curlimages/curl:8.12.1\" already present on machine"
+    },
+    {
+      "ts": "2026-03-10T22:45:47.615474Z",
+      "kind": "Pod",
+      "reason": "Created",
+      "res": "spring-modular-monolith-6bc44bdf6-4mhnq",
+      "msg": "Created container: fetch-otel-agent"
+    },
+    {
+      "ts": "2026-03-10T22:45:47.624471Z",
+      "kind": "Pod",
+      "reason": "Started",
+      "res": "spring-modular-monolith-6bc44bdf6-4mhnq",
+      "msg": "Started container fetch-otel-agent"
+    },
+    {
+      "ts": "2026-03-10T22:45:47.867212Z",
+      "kind": "Pod",
+      "reason": "Pulled",
+      "res": "spring-modular-monolith-6bc44bdf6-4mhnq",
+      "msg": "Container image \"registry.connect.redhat.com/dynatrace/dynatrace-operator@sha256:88a1aafe4cfc11353bd760cb89523c35d48bc376fca562c1f0d4508b82ff9e0f\" already present on machine"
+    },
+    {
+      "ts": "2026-03-10T22:45:48.144182Z",
+      "kind": "Pod",
+      "reason": "Created",
+      "res": "spring-modular-monolith-6bc44bdf6-4mhnq",
+      "msg": "Created container: dynatrace-operator"
+    },
+    {
+      "ts": "2026-03-10T22:45:48.153212Z",
+      "kind": "Pod",
+      "reason": "Started",
+      "res": "spring-modular-monolith-6bc44bdf6-4mhnq",
+      "msg": "Started container dynatrace-operator"
+    }
+  ],
+  "log_details": {
+    "total_count": 5242,
+    "unknown_count": 1738,
+    "unknown_samples": [
+      "2026-03-10T22:53:00.004Z ERROR 1 --- [t-handler-97883] [                                                 ] podinfo.PodinfoClient                    : PODINFO_CLIENT | status=ERROR | call=randomDelay | uri=/api/info | duration_ms=3 | error=JSON decoding error: Cannot construct instance of `podinfo.PodinfoResponse`, problem: Missing required field 'build' in Podinfo response - API Version Incompatibility (F9)",
+      "2026-03-10T22:53:00.004Z  WARN 1 --- [t-handler-97883] [                                                 ] c.s.b.catalog.web.ProductRestController  : Anomalia controlada: Falha ao contatar Podinfo, mas seguindo com a listagem. Erro: JSON decoding error: Cannot construct instance of `podinfo.PodinfoResponse`, problem: Missing required field 'build' in Podinfo response - API Version Incompatibility (F9)",
+      "2026-03-10T22:53:00.011Z ERROR 1 --- [t-handler-97891] [                                                 ] podinfo.PodinfoClient                    : PODINFO_CLIENT | status=ERROR | call=randomDelay | uri=/api/info | duration_ms=3 | error=JSON decoding error: Cannot construct instance of `podinfo.PodinfoResponse`, problem: Missing required field 'build' in Podinfo response - API Version Incompatibility (F9)",
+      "2026-03-10T22:53:00.011Z  WARN 1 --- [t-handler-97891] [                                                 ] c.s.b.catalog.web.ProductRestController  : Anomalia controlada: Falha ao contatar Podinfo, mas seguindo com a listagem. Erro: JSON decoding error: Cannot construct instance of `podinfo.PodinfoResponse`, problem: Missing required field 'build' in Podinfo response - API Version Incompatibility (F9)",
+      "2026-03-10T22:53:00.082Z ERROR 1 --- [t-handler-97892] [                                                 ] podinfo.PodinfoClient                    : PODINFO_CLIENT | status=ERROR | call=randomDelay | uri=/api/info | duration_ms=3 | error=JSON decoding error: Cannot construct instance of `podinfo.PodinfoResponse`, problem: Missing required field 'build' in Podinfo response - API Version Incompatibility (F9)"
+    ],
+    "top_templates": {
+      "UNKNOWN_TEMPLATE": 1738,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 874,
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 874,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 586,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 585
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-644b9bf6d5-97fjs": 5241,
+      "postgres-78d88f65f6-pdztg": 1
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 50.0325,
+    "cpu_usage": 0.1933,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 104354.2502,
+    "latencia_pura_ms": 197.8067,
+    "memoria_usage_mb": 471.1635,
+    "memoria_working_set_mb": 414.7854
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "092bc4f0",
+      "dt_commit_version": "2026-03-10 16:18:25 -0400"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F5",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 17. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, OrderRestController. Pods ativos: spring-modular-monolith pod. K8s event: Error | K8s event: BackOff. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: NORMAL, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: ELEVATED, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F5",
+    "minute": "20260307_2007",
+    "anomaly_detected": true,
+    "anomaly_type": "f5",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:42.435890+00:00"
+  },
+  "k8s_infrastructure_events": [
+    {
+      "ts": "2026-03-07T19:58:42.043390Z",
+      "kind": "PodStatus",
+      "reason": "Error",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Phase: Running | Reason: Error | Exit: 1 | Restarts: 5"
+    },
+    {
+      "ts": "2026-03-07T19:58:42.043390Z",
+      "kind": "Pod",
+      "reason": "BackOff",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Back-off restarting failed container spring-modular-monolith in pod spring-modular-monolith-69b9647cf9-nrjjv_dinfra(96579660-5f18-4ed2-8a9f-9c3184f63796)"
+    },
+    {
+      "ts": "2026-03-07T20:03:47.050327Z",
+      "kind": "PodStatus",
+      "reason": "Error",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Phase: Running | Reason: Error | Exit: 1 | Restarts: 6"
+    },
+    {
+      "ts": "2026-03-07T20:03:47.050327Z",
+      "kind": "Pod",
+      "reason": "BackOff",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Back-off restarting failed container spring-modular-monolith in pod spring-modular-monolith-69b9647cf9-nrjjv_dinfra(96579660-5f18-4ed2-8a9f-9c3184f63796)"
+    }
+  ],
+  "log_details": {
+    "total_count": 2277,
+    "unknown_count": 17,
+    "unknown_samples": [
+      "Picked up JAVA_TOOL_OPTIONS: -Xms64m -Xmx64m -javaagent:/otel/javaagent.jar -Dotel.instrumentation.logging.enabled=true --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
+      "[otel.javaagent 2026-03-07 20:07:14:506 +0000] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.21.0",
+      "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+      "WARNING: Please consider reporting this to the maintainers of class net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction",
+      "WARNING: sun.misc.Unsafe::objectFieldOffset has been called by net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction (file:/otel/javaagent.jar)"
+    ],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 909,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 452,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 300,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 300,
+      "<*> INFO <NUM> --- <*> [ ] c.s.b.orders.web.OrderRestController : Fetching order by orderNumber: <UUID> and userId: <NUM>": 150
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-7df4f8d958-g4dbd": 2260,
+      "spring-modular-monolith-69b9647cf9-nrjjv": 17
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 68.0442,
+    "cpu_usage": 0.2814,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 6809.0795,
+    "latencia_pura_ms": 72.0535,
+    "memoria_usage_mb": 364.5928,
+    "memoria_working_set_mb": 363.9111
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {}
+}

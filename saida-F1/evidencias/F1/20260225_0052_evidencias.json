@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F1",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 0. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, OrderRestController. Pods ativos: postgres pod, spring-modular-monolith pod. Nenhum evento relevante. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: NORMAL, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F1",
+    "minute": "20260225_0052",
+    "anomaly_detected": true,
+    "anomaly_type": "f1",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:11.068133+00:00"
+  },
+  "k8s_infrastructure_events": [],
+  "log_details": {
+    "total_count": 906,
+    "unknown_count": 0,
+    "unknown_samples": [],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 363,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 185,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 118,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 118,
+      "<*> INFO <NUM> --- <*> [ ] c.s.b.orders.web.OrderRestController : Fetching order by orderNumber: <UUID> and userId: <NUM>": 61
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-9fff649d7-6n8mz": 904,
+      "postgres-6cc59b9b5d-nmtdm": 2
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 12.9181,
+    "cpu_usage": 0.091,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 71114.6201,
+    "latencia_pura_ms": 25.2506,
+    "memoria_usage_mb": 358.6447,
+    "memoria_working_set_mb": 330.1627
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {
+    "configuracao": {
+      "status": "SEM_ALTERACAO"
+    },
+    "aplicacao": {
+      "app_commit_version": "eda823de",
+      "dt_commit_version": "2026-02-24 19:16:33 -0400"
+    }
+  }
+}

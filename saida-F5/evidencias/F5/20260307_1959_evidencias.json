@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "baseline",
+  "drain_template_version": "manual",
+  "source_run_id": "F5",
+  "text_for_embedding": "Logs volume: HIGH. Logs desconhecidos: 6. Top log patterns: PodinfoClient, INFO NUM, INFO NUM task NUM, InventoryService, OrderService. Pods ativos: postgres pod, spring-modular-monolith pod. K8s event: Error | K8s event: BackOff. Metricas categorizadas: cpu_throttled: CRITICAL, cpu_usage: LOW, fs_reads_bytes: LOW, fs_writes_bytes: CRITICAL, latencia_pura_ms: NORMAL, memoria_usage_mb: CRITICAL, memoria_working_set_mb: CRITICAL. Status AplicaÃ§Ã£o: N/A. Configuration change type: NONE.",
+  "metadata": {
+    "cenario": "F5",
+    "minute": "20260307_1959",
+    "anomaly_detected": true,
+    "anomaly_type": "f5",
+    "severity_score": 0.0,
+    "timestamp_exec": "2026-03-24T01:59:41.802599+00:00"
+  },
+  "k8s_infrastructure_events": [
+    {
+      "ts": "2026-03-07T19:49:39.595477Z",
+      "kind": "PodStatus",
+      "reason": "Error",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Phase: Running | Reason: Error | Exit: 1 | Restarts: 3"
+    },
+    {
+      "ts": "2026-03-07T19:49:39.595477Z",
+      "kind": "Pod",
+      "reason": "BackOff",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Back-off restarting failed container spring-modular-monolith in pod spring-modular-monolith-69b9647cf9-nrjjv_dinfra(96579660-5f18-4ed2-8a9f-9c3184f63796)"
+    },
+    {
+      "ts": "2026-03-07T19:53:46.039059Z",
+      "kind": "PodStatus",
+      "reason": "Error",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Phase: Running | Reason: Error | Exit: 1 | Restarts: 4"
+    },
+    {
+      "ts": "2026-03-07T19:53:46.039059Z",
+      "kind": "Pod",
+      "reason": "BackOff",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Back-off restarting failed container spring-modular-monolith in pod spring-modular-monolith-69b9647cf9-nrjjv_dinfra(96579660-5f18-4ed2-8a9f-9c3184f63796)"
+    },
+    {
+      "ts": "2026-03-07T19:58:42.043390Z",
+      "kind": "PodStatus",
+      "reason": "Error",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Phase: Running | Reason: Error | Exit: 1 | Restarts: 5"
+    },
+    {
+      "ts": "2026-03-07T19:58:42.043390Z",
+      "kind": "Pod",
+      "reason": "BackOff",
+      "res": "spring-modular-monolith-69b9647cf9-nrjjv",
+      "msg": "Back-off restarting failed container spring-modular-monolith in pod spring-modular-monolith-69b9647cf9-nrjjv_dinfra(96579660-5f18-4ed2-8a9f-9c3184f63796)"
+    }
+  ],
+  "log_details": {
+    "total_count": 2177,
+    "unknown_count": 6,
+    "unknown_samples": [
+      "Picked up JAVA_TOOL_OPTIONS: -Xms64m -Xmx64m -javaagent:/otel/javaagent.jar -Dotel.instrumentation.logging.enabled=true --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
+      "[otel.javaagent 2026-03-07 19:59:36:420 +0000] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.21.0",
+      "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+      "WARNING: Please consider reporting this to the maintainers of class net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction",
+      "WARNING: sun.misc.Unsafe::objectFieldOffset has been called by net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction (file:/otel/javaagent.jar)"
+    ],
+    "top_templates": {
+      "<*> INFO <NUM> --- <*> [ ] podinfo.PodinfoClient : PODINFO_CLIENT | status=SUCCESS | <*> | <*> | duration_ms=<NUM>": 871,
+      "<*> INFO <NUM> --- <*> [ ] <*> : <*> <*> <*> <*> <*>": 435,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] <*> : <*> Received order created event: OrderCreatedEvent[orderNumber=<UUID>, productCode=P111, quantity=<NUM>, customer=Customer[name=User Flow, email=user@example.com, phone=<NUM>]]": 288,
+      "<*> INFO <NUM> --- [ task-<NUM>] [ ] c.s.b.inventory.InventoryService : <*> stock level for product code P111 <*> <*> <*>": 288,
+      "<*> INFO <NUM> --- <*> [ ] c.s.b.orders.domain.OrderService : Created Order with orderNumber=<UUID>": 144
+    }
+  },
+  "topology": {
+    "active_pods": {
+      "spring-modular-monolith-7df4f8d958-g4dbd": 2170,
+      "spring-modular-monolith-69b9647cf9-nrjjv": 6,
+      "postgres-d7889d895-ncd7d": 1
+    }
+  },
+  "metrics": {
+    "cpu_throttled": 34.2189,
+    "cpu_usage": 0.1395,
+    "fs_reads_bytes": 0.0,
+    "fs_writes_bytes": 35039.1664,
+    "latencia_pura_ms": 16.5058,
+    "memoria_usage_mb": 285.0189,
+    "memoria_working_set_mb": 259.5569
+  },
+  "baseline": {
+    "historical_mean_unknown": 0,
+    "baseline_mocked": true
+  },
+  "versao": {}
+}
